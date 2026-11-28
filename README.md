@@ -2,7 +2,13 @@
 
 Seguro paramétrico para bares y restaurantes, hecho en Solana para la **Dev3pack Global Hackathon**.
 
-> ⚠️ **Prototipo de hackatón.** Corre solo en devnet o en una red local, con un token de prueba que hace de USDC. **No es dinero real ni un seguro autorizado.** Ver [Advertencias legales](#advertencias-legales).
+- **Código:** [github.com/Milasur/seguro-bares-solana](https://github.com/Milasur/seguro-bares-solana)
+- **Demo en vivo:** [milasur.github.io/seguro-bares-solana](https://milasur.github.io/seguro-bares-solana/)
+- **Programa (devnet):** `J9pQ5gDtZowaeksqvY1KZRQhjSJCm7PwindgxF2HDpFP` — [ver en el explorador](https://explorer.solana.com/address/J9pQ5gDtZowaeksqvY1KZRQhjSJCm7PwindgxF2HDpFP?cluster=devnet)
+
+> ⚠️ **Prototipo de hackatón.** La interfaz pública corre contra Solana **devnet**, con un token de prueba que hace de USDC. **No es dinero real ni un seguro autorizado.** Ver [Advertencias legales](#advertencias-legales).
+>
+> El programa todavía se está desplegando en devnet (hace falta un airdrop de ~3 SOL a la billetera de despliegue). Hasta que eso quede, en la demo se puede ver el precio en vivo de Polymarket y las tres pantallas; comprar y reclamar van a fallar si el pool aún no existe en devnet.
 
 ## El problema
 
