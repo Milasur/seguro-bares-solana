@@ -14,7 +14,7 @@
 import * as anchor from "@coral-xyz/anchor";
 import { BN } from "@coral-xyz/anchor";
 import { Connection, Keypair, PublicKey } from "@solana/web3.js";
-import { createMint, getOrCreateAssociatedTokenAccount, mintTo } from "@solana/spl-token";
+import { createMint, getOrCreateAssociatedTokenAccount, mintTo, setAuthority, AuthorityType } from "@solana/spl-token";
 import fs from "fs";
 import path from "path";
 import { precioPolymarket } from "./polymarket";
@@ -35,7 +35,11 @@ async function main() {
   console.log("Precio Polymarket:", precio);
   const kickoff = process.env.KICKOFF_TS ? Number(process.env.KICKOFF_TS) : Math.floor(new Date(precio.inicio).getTime() / 1000);
 
-  const mint = await createMint(conn, kp, kp.publicKey, null, 6);
+  const mintAuthPath = process.env.MINT_AUTHORITY_KEYPAIR_PATH;
+  const mintAuth = mintAuthPath
+    ? Keypair.fromSecretKey(Uint8Array.from(JSON.parse(fs.readFileSync(mintAuthPath, "utf8"))))
+    : kp;
+  const mint = await createMint(conn, kp, mintAuth.publicKey, null, 6);
   const [pool] = PublicKey.findProgramAddressSync([Buffer.from("pool"), mint.toBuffer()], program.programId);
   const [vault] = PublicKey.findProgramAddressSync([Buffer.from("vault"), pool.toBuffer()], program.programId);
   const [matchAccount] = PublicKey.findProgramAddressSync([Buffer.from("match"), pool.toBuffer(), Buffer.from(MATCH_ID)], program.programId);
