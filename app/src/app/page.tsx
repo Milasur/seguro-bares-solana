@@ -126,7 +126,9 @@ function Comprar({ precio, irA }: { precio: Precio | null; irA: (p: Pantalla) =>
       <div className="acciones">
         <button className="primario" onClick={comprar}>Comprar cobertura</button>
         <button className="secundario" onClick={() => irA("precio")}>Ver precio en vivo</button>
+{process.env.NEXT_PUBLIC_GRIFO === "1" && (
         <button className="secundario" onClick={pedirTokens}>Pedir USDC de prueba</button>
+        )}
       </div>
       {estado && <p className="estado">{estado}</p>}
       <p className="muted small">La prima final la calcula el contrato con el último precio que publicó el oráculo. Si sube más de 10 %, la compra se cancela sola.</p>
