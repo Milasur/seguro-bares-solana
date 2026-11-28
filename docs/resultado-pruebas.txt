@@ -1,0 +1,9 @@
+  seguro_bares
+    ✔ inicializa el pool y recibe liquidez (841ms)
+    ✔ solo el oráculo crea partidos
+    ✔ flujo completo: el local pierde y el bar cobra (9618ms)
+    ✔ si el local no pierde, no hay pago y se libera la liquidez (7965ms)
+    ✔ rechaza pagos mayores al máximo del pool (419ms)
+
+
+  5 passing (23s)
