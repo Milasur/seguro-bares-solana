@@ -1,0 +1,8 @@
+target/
+node_modules/
+claves-locales/
+.anchor/
+test-ledger/
+app/.next/
+app/node_modules/
+*.log
