@@ -64,6 +64,14 @@ function Comprar({ precio, irA }: { precio: Precio | null; irA: (p: Pantalla) =>
   const prob = precio?.probPierde ?? 0;
   const prima = calcularPrima(pago, prob);
 
+  const pedirTokens = async () => {
+    if (!wallet) return setEstado("Conectá Phantom (en devnet) primero.");
+    setEstado("Pidiendo tokens de prueba…");
+    const r = await fetch("/api/faucet", { method: "POST", body: JSON.stringify({ wallet: wallet.publicKey.toBase58() }) });
+    const j = await r.json();
+    setEstado(j.ok ? `✅ ${j.mensaje}` : `❌ ${j.error}`);
+  };
+
   const comprar = async () => {
     if (!wallet) return setEstado("Conectá Phantom (en devnet) para comprar.");
     try {
@@ -118,6 +126,7 @@ function Comprar({ precio, irA }: { precio: Precio | null; irA: (p: Pantalla) =>
       <div className="acciones">
         <button className="primario" onClick={comprar}>Comprar cobertura</button>
         <button className="secundario" onClick={() => irA("precio")}>Ver precio en vivo</button>
+        <button className="secundario" onClick={pedirTokens}>Pedir USDC de prueba</button>
       </div>
       {estado && <p className="estado">{estado}</p>}
       <p className="muted small">La prima final la calcula el contrato con el último precio que publicó el oráculo. Si sube más de 10 %, la compra se cancela sola.</p>
